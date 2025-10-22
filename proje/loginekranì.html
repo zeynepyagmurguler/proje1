@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EcoTask - Giriş</title>
+<style>
+  :root{
+    --bg1: #e8fbf2;
+    --bg2: #eef4ff;
+    --card-bg: #0f0f10;
+    --muted: #9aa0a6;
+    --accent: linear-gradient(135deg,#00c9a7,#2aa7ff);
+    --glass: rgba(255,255,255,0.03);
+    --input-bg: rgba(255,255,255,0.03);
+    --card-radius: 14px;
+    --shadow: 0 10px 30px rgba(2,6,23,0.6);
+  }
+
+  /* Body + arka plan */
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    background: radial-gradient(1000px 600px at 10% 10%, rgba(0,200,150,0.04), transparent),
+                radial-gradient(900px 500px at 90% 90%, rgba(42,167,255,0.03), transparent),
+                linear-gradient(180deg, var(--bg1), var(--bg2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* Kart konteyneri */
+  .card {
+    width: 420px;
+    max-width: calc(100% - 40px);
+    background: #111111;
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow);
+    padding: 34px 34px;
+    color: #f2f4f6;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  /* Logo alanı */
+  .logo {
+    width:72px;
+    height:72px;
+    margin: 0 auto 12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:16px;
+    background: var(--accent);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  }
+  .logo svg{ width:36px; height:36px; display:block; }
+
+  .title {
+    text-align:center;
+    font-weight:700;
+    margin:6px 0 4px;
+    font-size:18px;
+    color:#fff;
+  }
+  .subtitle {
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:18px;
+  }
+
+  /* Form */
+  form { display:block; }
+  label { display:block; font-size:14px; margin:12px 0 6px; color:#e6e6e6; }
+  .input {
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background: var(--input-bg);
+    border-radius:10px;
+    padding:12px 14px;
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+  .input input{
+    background:transparent;
+    border:0;
+    outline:0;
+    color:#fff;
+    font-size:15px;
+    width:100%;
+  }
+  .small-link {
+    font-size:13px;
+    color:var(--muted);
+  }
+  .row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+
+  .btn {
+    width:100%;
+    margin-top:18px;
+    border-radius:10px;
+    padding:12px 16px;
+    border:0;
+    font-weight:600;
+    cursor:pointer;
+    background: #fff;
+    color:#0f0f10;
+    box-shadow: 0 4px 12px rgba(2,6,23,0.2);
+  }
+
+  .text-center { text-align:center; margin-top:16px; color:var(--muted); font-size:14px; }
+  .link-strong { color:#fff; font-weight:700; text-decoration: none; margin-left:6px; }
+
+  /* Demo hesap kartı */
+  .demo {
+    margin-top:20px;
+    background: rgba(255,255,255,0.02);
+    padding:16px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.03);
+    font-size:13px;
+    color:var(--muted);
+  }
+  .demo b { color:#fff; display:block; margin-bottom:6px; text-align:center; font-weight:700; }
+  .demo .creds { text-align:center; margin-top:6px; font-weight:600; color:#fff; }
+
+  /* küçük ekranlarda ortala */
+  @media (max-width:480px){
+    .card { padding:22px; width: 94%; }
+    .logo { width:64px; height:64px; }
+  }
+
+  /* erişilebilir odak stili */
+  .input:focus-within { outline: 3px solid rgba(42,167,255,0.12); }
+
+  /* küçük görsel efekt */
+  .muted-link { color:var(--muted); text-decoration:none; font-size:13px; }
+</style>
+</head>
+<body>
+
+  <main class="card" role="main" aria-labelledby="girisBaslik">
+    <div class="logo" aria-hidden="true">
+      <!-- Basit yaprak / eco ikonu SVG -->
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#00c9a7"/>
+            <stop offset="1" stop-color="#2aa7ff"/>
+          </linearGradient>
+        </defs>
+        <rect width="24" height="24" rx="6" fill="url(#g1)"/>
+        <path d="M7 14s3-3 6-3 4 3 4 3-3.5-6-7-6S7 14 7 14z" fill="white" opacity="0.94"/>
+      </svg>
+    </div>
+
+    <h1 id="girisBaslik" class="title">EcoTask'a Hoş Geldiniz</h1>
+    <p class="subtitle">Hesabınıza giriş yaparak devam edin</p>
+
+    <form id="loginForm" autocomplete="on" novalidate>
+      <label for="email">E-posta</label>
+      <div class="input" role="group" aria-labelledby="email">
+        <input id="email" name="email" type="email" placeholder="ornek@email.com"
+               required aria-required="true" autocomplete="username" />
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+        <label for="password">Şifre</label>
+        <a href="#" id="forgot" class="muted-link" style="font-size:13px;">Şifremi Unuttum</a>
+      </div>
+      <div class="input" style="margin-top:6px;">
+        <input id="password" name="password" type="password" placeholder="●●●●●●●" required
+               aria-required="true" autocomplete="current-password" />
+        <button id="togglePwd" type="button" aria-label="Şifre göster" title="Şifreyi göster/gizle"
+                style="background:none;border:0;color:var(--muted);cursor:pointer;font-weight:600;">
+          Göster
+        </button>
+      </div>
+
+      <button class="btn" type="submit">Giriş Yap</button>
+    </form>
+
+    <p class="text-center">Hesabınız yok mu?
+      <a href="#" class="link-strong" id="registerLink">Kayıt Olun</a>
+    </p>
+
+    <div class="demo" aria-live="polite">
+      <div style="opacity:0.8;font-size:13px;text-align:center;">Demo Hesap Bilgileri:</div>
+      <div class="creds">
+        E-posta: <span id="demoEmail">ahmet@ecotask.com</span><br/>
+        Şifre: <span id="demoPass">123456</span>
+      </div>
+      <div style="text-align:center;margin-top:10px;">
+        <button id="useDemo" class="btn" style="width:auto;padding:8px 14px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.06);box-shadow:none;">
+          Demo ile doldur
+        </button>
+      </div>
+    </div>
+  </main>
+
+<script>
+  // DOM elemanları
+  const form = document.getElementById('loginForm');
+  const email = document.getElementById('email');
+  const password = document.getElementById('password');
+  const toggleBtn = document.getElementById('togglePwd');
+  const useDemoBtn = document.getElementById('useDemo');
+  const demoEmail = document.getElementById('demoEmail').textContent.trim();
+  const demoPass = document.getElementById('demoPass').textContent.trim();
+
+  // Şifre gösterme/gizleme
+  toggleBtn.addEventListener('click', () => {
+    const isHidden = password.type === 'password';
+    password.type = isHidden ? 'text' : 'password';
+    toggleBtn.textContent = isHidden ? 'Gizle' : 'Göster';
+    toggleBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+  });
+
+  // Demo ile doldur
+  useDemoBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    email.value = demoEmail;
+    password.value = demoPass;
+    password.focus();
+  });
+
+  // Gerçek backend'e gönderim
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!email.value || !password.value) {
+      alert('Lütfen e-posta ve şifre alanlarını doldurun.');
+      return;
+    }
+    try {
+      const resp = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email: email.value.trim(), password: password.value })
+      });
+      const data = await resp.json();
+      if (resp.ok && data.ok) {
+        location.href = 'anasayfa.html';
+      } else {
+        alert(data.error || 'Giriş başarısız');
+      }
+    } catch (err) {
+      alert('Sunucuya bağlanılamadı');
+    }
+  });
+
+  // Navigasyon: Şifremi Unuttum ve Kayıt Ol
+  const forgotLink = document.getElementById('forgot');
+  const registerLink = document.getElementById('registerLink');
+  if (forgotLink) {
+    forgotLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      location.href = 'sifremiunuttum.html';
+    });
+  }
+  if (registerLink) {
+    registerLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      location.href = 'kayìtol.html';
+    });
+  }
+
+  // küçük erişilebilirlik: Enter tuşunda demo butonu için
+  useDemoBtn.addEventListener('keyup', (ev) => {
+    if (ev.key === 'Enter') useDemoBtn.click();
+  });
+</script>
+</body>
+</html>

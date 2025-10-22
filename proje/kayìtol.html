@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EcoTask - Kayıt Ol</title>
+<style>
+  :root{
+    --bg1: #e8fbf2;
+    --bg2: #eef4ff;
+    --card-bg: #0f0f10;
+    --muted: #9aa0a6;
+    --accent: linear-gradient(135deg,#00c9a7,#2aa7ff);
+    --glass: rgba(255,255,255,0.03);
+    --input-bg: rgba(255,255,255,0.03);
+    --card-radius: 14px;
+    --shadow: 0 10px 30px rgba(2,6,23,0.6);
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    background: radial-gradient(1000px 600px at 10% 10%, rgba(0,200,150,0.04), transparent),
+                radial-gradient(900px 500px at 90% 90%, rgba(42,167,255,0.03), transparent),
+                linear-gradient(180deg, var(--bg1), var(--bg2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .card {
+    width: 420px;
+    max-width: calc(100% - 40px);
+    background: #111111;
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow);
+    padding: 34px 34px;
+    color: #f2f4f6;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .logo {
+    width:72px;
+    height:72px;
+    margin: 0 auto 12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:16px;
+    background: var(--accent);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  }
+  .logo svg{ width:36px; height:36px; display:block; }
+
+  .title { text-align:center; font-weight:700; margin:6px 0 4px; font-size:18px; color:#fff; }
+  .subtitle { text-align:center; font-size:13px; color:var(--muted); margin-bottom:18px; }
+
+  form { display:block; }
+  label { display:block; font-size:14px; margin:12px 0 6px; color:#e6e6e6; }
+  .input {
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background: var(--input-bg);
+    border-radius:10px;
+    padding:12px 14px;
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+  .input input{
+    background:transparent;
+    border:0;
+    outline:0;
+    color:#fff;
+    font-size:15px;
+    width:100%;
+  }
+
+  .btn {
+    width:100%;
+    margin-top:18px;
+    border-radius:10px;
+    padding:12px 16px;
+    border:0;
+    font-weight:600;
+    cursor:pointer;
+    background: #fff;
+    color:#0f0f10;
+    box-shadow: 0 4px 12px rgba(2,6,23,0.2);
+  }
+
+  .muted-link { color:var(--muted); text-decoration:none; font-size:13px; }
+  .text-center { text-align:center; margin-top:16px; color:var(--muted); font-size:14px; }
+  .link-strong { color:#fff; font-weight:700; text-decoration: none; margin-left:6px; }
+
+  .row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+
+  .small-link {
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  @media (max-width:480px){
+    .card { padding:22px; width: 94%; }
+    .logo { width:64px; height:64px; }
+  }
+
+  .input:focus-within { outline: 3px solid rgba(42,167,255,0.12); }
+</style>
+</head>
+<body>
+
+  <main class="card" role="main" aria-labelledby="kayitBaslik">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#00c9a7"/>
+            <stop offset="100%" style="stop-color:#2aa7ff"/>
+          </linearGradient>
+        </defs>
+        <rect width="24" height="24" rx="6" fill="url(#g1)"/>
+        <path d="M7 14s3-3 6-3 4 3 4 3-3.5-6-7-6S7 14 7 14z" fill="white" stroke="white" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <h1 id="kayitBaslik" class="title">EcoTask'a Katılın</h1>
+    <p class="subtitle">Hesabınızı oluşturun ve başlayın</p>
+
+    <form id="registerForm" autocomplete="on" novalidate>
+      <label for="fullname">Ad Soyad</label>
+      <div class="input" role="group" aria-labelledby="fullname">
+        <input id="fullname" name="fullname" type="text" placeholder="Adınız Soyadınız"
+               required aria-required="true" autocomplete="name" />
+      </div>
+
+      <label for="email">E-posta</label>
+      <div class="input" role="group" aria-labelledby="email">
+        <input id="email" name="email" type="email" placeholder="ornek@email.com"
+               required aria-required="true" autocomplete="username" />
+      </div>
+
+      <label for="password">Şifre</label>
+      <div class="input" style="margin-top:6px;">
+        <input id="password" name="password" type="password" placeholder="●●●●●●●" required
+               aria-required="true" autocomplete="new-password" />
+        <button id="togglePwd" type="button" aria-label="Şifre göster" title="Şifreyi göster/gizle"
+                style="background:none;border:0;color:var(--muted);cursor:pointer;font-weight:600;">
+          Göster
+        </button>
+      </div>
+
+      <label for="confirmPassword">Şifre Tekrar</label>
+      <div class="input" style="margin-top:6px;">
+        <input id="confirmPassword" name="confirmPassword" type="password" placeholder="●●●●●●●" required
+               aria-required="true" autocomplete="new-password" />
+        <button id="toggleConfirmPwd" type="button" aria-label="Şifre tekrar göster" title="Şifre tekrarı göster/gizle"
+                style="background:none;border:0;color:var(--muted);cursor:pointer;font-weight:600;">
+          Göster
+        </button>
+      </div>
+
+      <button class="btn" type="submit">Kayıt Ol</button>
+    </form>
+
+    <p class="text-center">Zaten hesabınız var mı?
+      <a href="login.html" class="link-strong">Giriş Yapın</a>
+    </p>
+  </main>
+
+<script>
+  // DOM elemanları
+  const form = document.getElementById('registerForm');
+  const fullname = document.getElementById('fullname');
+  const email = document.getElementById('email');
+  const password = document.getElementById('password');
+  const confirmPassword = document.getElementById('confirmPassword');
+  const toggleBtn = document.getElementById('togglePwd');
+  const toggleConfirmBtn = document.getElementById('toggleConfirmPwd');
+
+  // Şifre gösterme/gizleme
+  toggleBtn.addEventListener('click', () => {
+    const isHidden = password.type === 'password';
+    password.type = isHidden ? 'text' : 'password';
+    toggleBtn.textContent = isHidden ? 'Gizle' : 'Göster';
+    toggleBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+  });
+
+  // Şifre tekrar gösterme/gizleme
+  toggleConfirmBtn.addEventListener('click', () => {
+    const isHidden = confirmPassword.type === 'password';
+    confirmPassword.type = isHidden ? 'text' : 'password';
+    toggleConfirmBtn.textContent = isHidden ? 'Gizle' : 'Göster';
+    toggleConfirmBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+  });
+
+  // E-posta doğrulama
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  // Şifre doğrulama
+  function isValidPassword(value) {
+    return value.length >= 6;
+  }
+
+  // Form gönderme
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    // Temel doğrulama
+    if (!fullname.value.trim()) {
+      alert('Lütfen ad soyad alanını doldurun.');
+      fullname.focus();
+      return;
+    }
+
+    if (!email.value.trim()) {
+      alert('Lütfen e-posta alanını doldurun.');
+      email.focus();
+      return;
+    }
+
+    if (!isValidEmail(email.value)) {
+      alert('Geçerli bir e-posta adresi girin.');
+      email.focus();
+      return;
+    }
+
+    if (!password.value) {
+      alert('Lütfen şifre alanını doldurun.');
+      password.focus();
+      return;
+    }
+
+    if (!isValidPassword(password.value)) {
+      alert('Şifre en az 6 karakter olmalıdır.');
+      password.focus();
+      return;
+    }
+
+    if (!confirmPassword.value) {
+      alert('Lütfen şifre tekrar alanını doldurun.');
+      confirmPassword.focus();
+      return;
+    }
+
+    if (password.value !== confirmPassword.value) {
+      alert('Şifreler eşleşmiyor.');
+      confirmPassword.focus();
+      return;
+    }
+
+    // Backend'e kayıt isteği
+    fetch('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({
+        fullname: fullname.value.trim(),
+        email: email.value.trim(),
+        password: password.value
+      })
+    })
+    .then(r => r.json().then(data => ({ ok: r.ok, data })))
+    .then(({ ok, data }) => {
+      if (ok && data.ok) {
+        location.href = 'anasayfa.html';
+      } else {
+        alert((data && data.error) || 'Kayıt başarısız');
+      }
+    })
+    .catch(() => alert('Sunucuya bağlanılamadı'));
+  });
+</script>
+</body>
+</html>
