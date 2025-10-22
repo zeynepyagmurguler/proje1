@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EcoTask - Görevlerim</title>
+<style>
+  :root{
+    --bg-primary: #0f0f10;
+    --bg-secondary: #1a1a1c;
+    --bg-card: #111111;
+    --text-primary: #ffffff;
+    --text-secondary: #9aa0a6;
+    --text-muted: #6b7280;
+    --accent-green: #00c9a7;
+    --accent-blue: #2aa7ff;
+    --accent-gradient: linear-gradient(135deg, #00c9a7, #2aa7ff);
+    --border: rgba(255,255,255,0.1);
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --orange: #f59e0b;
+    --purple: #8b5cf6;
+  }
+
+  /* Light Mode Variables */
+  .light-theme {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-card: #ffffff;
+    --text-primary: #1a202c;
+    --text-secondary: #4a5568;
+    --text-muted: #718096;
+    --border: rgba(0,0,0,0.1);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Light mode specific styles */
+  .light-theme body {
+    background: linear-gradient(180deg, #f8fafc, #ffffff);
+  }
+
+  .light-theme .sidebar {
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  }
+
+  .light-theme .stat-card,
+  .light-theme .chart-card {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .container {
+    display: flex;
+    height: 100vh;
+    position: relative;
+  }
+
+  /* Mobile Menu Toggle */
+  .mobile-menu-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: none;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-menu-toggle:hover {
+    background: var(--border);
+  }
+
+  .menu-icon {
+    display: block;
+    transition: all 0.3s ease;
+  }
+
+  .arrow-icon {
+    display: none;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-menu-toggle.active .menu-icon {
+    display: none;
+  }
+
+  .mobile-menu-toggle.active .arrow-icon {
+    display: block;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 280px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 1000;
+  }
+
+  .sidebar.closed {
+    transform: translateX(-100%);
+  }
+
+  .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+    background: var(--accent-gradient);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .logo-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .header-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .theme-toggle:hover {
+    background: var(--border);
+    color: var(--text-primary);
+  }
+
+  .moon-icon {
+    display: block;
+    transition: all 0.3s ease;
+  }
+
+  .sun-icon {
+    display: none;
+    transition: all 0.3s ease;
+  }
+
+  .light-theme .moon-icon {
+    display: none;
+  }
+
+  .light-theme .sun-icon {
+    display: block;
+  }
+
+  .nav-menu {
+    flex: 1;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .nav-item:hover {
+    background: var(--border);
+    color: var(--text-primary);
+  }
+
+  .nav-item.active {
+    background: var(--accent-gradient);
+    color: white;
+  }
+
+  .nav-item svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Main Content */
+  .main-content {
+    flex: 1;
+    padding: 32px;
+    overflow-y: auto;
+  }
+
+  .page-header {
+    margin-bottom: 32px;
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .page-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  .page-subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+  }
+
+  .user-profile {
+    display: flex;
+    align-items: center;
+  }
+
+  .profile-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--accent-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .profile-avatar:hover {
+    transform: scale(1.05);
+  }
+
+  /* Task Summary Cards */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+  }
+
+  .stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .stat-title {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  .stat-description {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+
+  .stat-trend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .stat-trend.positive { color: var(--success); }
+  .stat-trend.negative { color: var(--danger); }
+
+  /* Task Status Colors */
+  .stat-card.total .stat-value { color: var(--text-primary); }
+  .stat-card.pending .stat-value { color: var(--orange); }
+  .stat-card.progress .stat-value { color: var(--accent-blue); }
+  .stat-card.completed .stat-value { color: var(--success); }
+
+  /* Progress Bar */
+  .progress-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--success);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .nav-tab {
+    padding: 12px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-tab:hover {
+    background: var(--border);
+    color: var(--text-primary);
+  }
+
+  .nav-tab.active {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--accent-blue);
+  }
+
+  /* Content Area */
+  .content-area {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 48px;
+    text-align: center;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .empty-state {
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .mobile-menu-toggle {
+      display: block;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 280px;
+      z-index: 1000;
+      transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .main-content {
+      padding: 20px;
+      margin-left: 0;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .sidebar {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menüyü aç/kapat">
+      <svg class="menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+      <svg class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo-section">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00c9a7"/>
+                <stop offset="100%" style="stop-color:#2aa7ff"/>
+              </linearGradient>
+            </defs>
+            <rect width="24" height="24" rx="6" fill="url(#logoGradient)"/>
+            <path d="M7 14s3-3 6-3 4 3 4 3-3.5-6-7-6S7 14 7 14z" fill="white" stroke="white" stroke-width="1"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-text">EcoTask</div>
+          <div class="logo-subtitle">İş & Enerji Takibi</div>
+        </div>
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir">
+            <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="anasayfa.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="gorevlerim.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          Görevlerim
+        </a>
+        <a href="#" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"/>
+          </svg>
+          Görev Yönetimi
+        </a>
+        <a href="#" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18"/>
+            <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
+          </svg>
+          Ekip Raporları
+        </a>
+        <a href="#" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          Enerji Hesapla
+        </a>
+        <a href="#" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"/>
+          </svg>
+          Ekip Ayarları
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header">
+        <div class="header-content">
+          <div>
+            <h1 class="page-title">Görevlerim</h1>
+            <p class="page-subtitle">Enerji Verimliliği Ekibi ekibine atanan görevleriniz</p>
+          </div>
+          <div class="user-profile">
+            <div class="profile-avatar">AY</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task Summary Cards -->
+      <div class="stats-grid">
+        <div class="stat-card total">
+          <div class="stat-title">Toplam Görev</div>
+          <div class="stat-value">0</div>
+        </div>
+
+        <div class="stat-card pending">
+          <div class="stat-title">Bekleyen</div>
+          <div class="stat-value">0</div>
+        </div>
+
+        <div class="stat-card progress">
+          <div class="stat-title">Devam Eden</div>
+          <div class="stat-value">0</div>
+        </div>
+
+        <div class="stat-card completed">
+          <div class="stat-title">Tamamlanan</div>
+          <div class="stat-value">0</div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="nav-tabs">
+        <a href="#" class="nav-tab active">Benim Görevlerim</a>
+        <a href="#" class="nav-tab">Ekip Görevleri</a>
+      </div>
+
+      <!-- Content Area -->
+      <div class="content-area">
+        <div id="emptyState" class="empty-state">Henüz size atanmış görev bulunmuyor</div>
+        <div id="tasksContainer" style="display:none; width:100%; text-align:left;">
+          <div id="tasksList" style="display:grid; gap:12px; width:100%;"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  // Sidebar toggle functionality
+  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+  const sidebar = document.getElementById('sidebar');
+
+  // Toggle sidebar
+  function toggleSidebar() {
+    sidebar.classList.toggle('open');
+    mobileMenuToggle.classList.toggle('active');
+  }
+
+  // Close sidebar
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    mobileMenuToggle.classList.remove('active');
+  }
+
+  // Event listeners
+  mobileMenuToggle.addEventListener('click', toggleSidebar);
+
+  // Close sidebar when clicking outside on mobile
+  document.addEventListener('click', (e) => {
+    if (window.innerWidth <= 768) {
+      if (!sidebar.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+        closeSidebar();
+      }
+    }
+  });
+
+  // Close sidebar on window resize if screen becomes larger
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+      sidebar.classList.remove('open', 'closed');
+    } else {
+      sidebar.classList.add('closed');
+    }
+  });
+
+  // Tema değiştirme
+  const themeToggle = document.getElementById('themeToggle');
+  
+  // Sayfa yüklendiğinde kayıtlı tema kontrolü
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'light') {
+    document.body.classList.add('light-theme');
+  }
+
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-theme');
+    
+    // Tema tercihini kaydet
+    if (document.body.classList.contains('light-theme')) {
+      localStorage.setItem('theme', 'light');
+    } else {
+      localStorage.setItem('theme', 'dark');
+    }
+  });
+
+  // Navigasyon menü etkileşimi
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+      // Sadece # linkler için preventDefault
+      if (item.getAttribute('href') === '#') {
+        e.preventDefault();
+        navItems.forEach(nav => nav.classList.remove('active'));
+        item.classList.add('active');
+      }
+      
+      // Close sidebar on mobile after navigation
+      if (window.innerWidth <= 768) {
+        closeSidebar();
+      }
+    });
+  });
+
+  // Tab switching
+  const navTabs = document.querySelectorAll('.nav-tab');
+  navTabs.forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      e.preventDefault();
+      navTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      loadSummary();
+      loadTasks();
+    });
+  });
+
+  async function ensureAuth() {
+    try {
+      const resp = await fetch('/api/auth/me', { credentials: 'include' });
+      const data = await resp.json();
+      if (!data.ok || !data.user) {
+        location.href = 'login.html';
+      }
+      return data.user;
+    } catch (e) {
+      location.href = 'login.html';
+    }
+  }
+
+  async function loadSummary() {
+    try {
+      const resp = await fetch('/api/tasks/summary', { credentials: 'include' });
+      const data = await resp.json();
+      if (resp.ok && data.ok) {
+        const { total, pending, inProgress, completed, completionRate } = data.summary;
+        const cards = document.querySelectorAll('.stat-card .stat-value');
+        if (cards[0]) cards[0].textContent = total;
+        if (cards[1]) cards[1].textContent = pending;
+        if (cards[2]) cards[2].textContent = inProgress;
+        if (cards[3]) cards[3].textContent = completed;
+        const bar = document.querySelector('.stat-card.completed .progress-fill');
+        if (bar) bar.style.width = `${completionRate}%`;
+      }
+    } catch (e) {
+      console.warn('Özet yüklenemedi');
+    }
+  }
+
+  function renderTasks(tasks) {
+    const list = document.getElementById('tasksList');
+    const empty = document.getElementById('emptyState');
+    const cont = document.getElementById('tasksContainer');
+    if (!tasks || tasks.length === 0) {
+      empty.style.display = 'block';
+      cont.style.display = 'none';
+      list.innerHTML = '';
+      return;
+    }
+    empty.style.display = 'none';
+    cont.style.display = 'block';
+    list.innerHTML = '';
+    tasks.forEach(t => {
+      const card = document.createElement('div');
+      card.style.border = '1px solid var(--border)';
+      card.style.borderRadius = '10px';
+      card.style.padding = '16px';
+      card.style.background = 'var(--bg-card)';
+
+      const title = document.createElement('div');
+      title.textContent = t.title;
+      title.style.fontWeight = '700';
+      title.style.marginBottom = '6px';
+
+      const desc = document.createElement('div');
+      desc.textContent = t.description || '';
+      desc.style.color = 'var(--text-secondary)';
+      desc.style.fontSize = '14px';
+      desc.style.marginBottom = '8px';
+
+      const badge = document.createElement('span');
+      badge.textContent = t.status === 'in_progress' ? 'Devam ediyor' : (t.status === 'completed' ? 'Tamamlandı' : 'Bekliyor');
+      badge.style.fontSize = '12px';
+      badge.style.padding = '4px 8px';
+      badge.style.borderRadius = '999px';
+      badge.style.border = '1px solid var(--border)';
+      badge.style.color = 'var(--text-secondary)';
+
+      card.appendChild(title);
+      card.appendChild(desc);
+      card.appendChild(badge);
+      list.appendChild(card);
+    });
+  }
+
+  async function loadTasks() {
+    try {
+      const resp = await fetch('/api/tasks', { credentials: 'include' });
+      const data = await resp.json();
+      if (resp.ok && data.ok) {
+        renderTasks(data.tasks);
+      }
+    } catch (e) {
+      console.warn('Görevler yüklenemedi');
+    }
+  }
+
+  (async function init() {
+    await ensureAuth();
+    await loadSummary();
+    await loadTasks();
+  })();
+</script>
+</body>
+</html>
